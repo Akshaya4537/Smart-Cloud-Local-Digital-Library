@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Cloud Local Digital Library</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Book-Brown Aesthetic CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Book Watermark -->
+  <div class="bg-watermark"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg sticky-top custom-navbar">
+    <div class="container">
+      <!-- Logo & Brand -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#" onclick="showPage('welcome')">
+        <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="14" fill="#3d2514"/>
+          <rect x="20" y="9" width="24" height="36" rx="4" fill="#fffaf2" stroke="#e6b87d" stroke-width="2"/>
+          <path d="M24 18C24 16.9 24.9 16 26 16H31.5V35H26C24.9 35 24 34.1 24 33V18Z" fill="#c97a38"/>
+          <path d="M40 18C40 16.9 39.1 16 38 16H32.5V35H38C39.1 35 40 34.1 40 33V18Z" fill="#e6a15c"/>
+          <line x1="32" y1="16" x2="32" y2="35" stroke="#5c3a21" stroke-width="1.5"/>
+          <path d="M15 47C18 42 23 41 28 42L44 41C47 41 49 43 49 45C49 47 47 48 44 48L33 49L24 56H14L15 47Z" fill="#f1c29b"/>
+        </svg>
+        <div>
+          <span class="fw-bold text-white d-block lh-1">Smart Cloud Local</span>
+          <small class="text-amber-light fw-semibold" style="font-size: 0.72rem;">Digital Library</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu Buttons + Login & Register -->
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item">
+            <button type="button" class="nav-link home-nav-btn active" id="nav-welcome" onclick="showPage('welcome')">Welcome</button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link home-nav-btn" id="nav-about" onclick="showPage('about')">About</button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link home-nav-btn" id="nav-books" onclick="showPage('books')">Books</button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link home-nav-btn" id="nav-services" onclick="showPage('services')">Services</button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link home-nav-btn" id="nav-contact" onclick="showPage('contact')">Contact</button>
+          </li>
+        </ul>
+
+        <div class="d-flex gap-2 mt-2 mt-lg-0">
+          <a href="login.html?mode=login" class="btn btn-amber fw-semibold px-3">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+          </a>
+          <a href="login.html?mode=register" class="btn btn-cream-outline fw-semibold px-3">
+            <i class="bi bi-person-plus me-1"></i> Register
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Page Container -->
+  <main class="container py-4">
+
+    <!-- ==================== 1. WELCOME PAGE ==================== -->
+    <section id="page-welcome" class="home-page active">
+      <div class="row align-items-center g-4 py-3">
+        <div class="col-lg-7">
+          <span class="badge role-badge mb-3">
+            <i class="bi bi-cloud-check me-1"></i> Online Cloud + Offline Local Library
+          </span>
+          <h1 class="display-5 fw-bold text-book mb-3">
+            Welcome to <span class="text-amber">Smart Cloud Local</span> Digital Library
+          </h1>
+          <p class="lead text-brown-muted mb-4">
+            A clean, friendly digital library to explore books, check availability, and read seamlessly both offline on local systems and online via the cloud.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <button type="button" class="btn btn-book btn-lg px-4" onclick="showPage('books')">
+              <i class="bi bi-book me-2"></i>Explore Books
+            </button>
+            <a href="login.html?mode=login" class="btn btn-amber btn-lg px-4">
+              <i class="bi bi-person-circle me-2"></i>Login / Register
+            </a>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-4">
+              <div class="book-stat">
+                <h4 class="fw-bold text-book mb-0" id="totalBooksCount">6</h4>
+                <small class="text-brown-muted">Total Books</small>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="book-stat">
+                <h4 class="fw-bold text-success mb-0" id="availBooksCount">5</h4>
+                <small class="text-brown-muted">Available</small>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="book-stat">
+                <h4 class="fw-bold text-amber mb-0">24/7</h4>
+                <small class="text-brown-muted">Hybrid Access</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Character Guide Card (Girl / Boy) -->
+        <div class="col-lg-5">
+          <div class="guide-card text-center p-4">
+            <div class="d-flex justify-content-center gap-2 mb-3">
+              <button type="button" class="btn btn-sm btn-book" id="btnGirl" onclick="setCharacter('girl')">
+                <i class="bi bi-person-standing-dress me-1"></i>Girl
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-book" id="btnBoy" onclick="setCharacter('boy')">
+                <i class="bi bi-person-standing me-1"></i>Boy
+              </button>
+            </div>
+
+            <div class="character-box mx-auto mb-3" id="characterSvgBox"></div>
+
+            <div class="speech-bubble p-3">
+              <p class="mb-0 fw-medium" id="guideMessage">
+                Vanakkam! Welcome to Smart Cloud Local Digital Library. Click any menu button above to open that page!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT PAGE ==================== -->
+    <section id="page-about" class="home-page">
+      <div class="card custom-card p-4 p-md-5">
+        <div class="row align-items-center g-4">
+          <div class="col-md-7">
+            <h2 class="fw-bold text-book mb-3">About Our Library</h2>
+            <p class="text-brown-muted">
+              <strong>Smart Cloud Local Digital Library</strong> brings together the warmth of traditional book reading and smart hybrid technology. It works locally without internet and syncs online whenever needed.
+            </p>
+            <ul class="list-unstyled mt-3">
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-amber me-2"></i>Quick book search and real-time availability check.</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-amber me-2"></i>Dedicated dashboards for Admin, Staff, and Students.</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-amber me-2"></i>Smooth book issue, return status, and fine tracking.</li>
+            </ul>
+            <button type="button" class="btn btn-book mt-3" onclick="showPage('books')">Go to Books</button>
+          </div>
+          <div class="col-md-5 text-center">
+            <div class="p-4 rounded-4 bg-book-panel text-white">
+              <i class="bi bi-journal-bookmark-fill display-1 text-amber-light"></i>
+              <h4 class="mt-3 fw-bold">Cloud + Local Library</h4>
+              <p class="small mb-0 text-light">Fast local access with reliable cloud support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BOOKS PAGE ==================== -->
+    <section id="page-books" class="home-page">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+          <h2 class="fw-bold text-book mb-0">Library Books</h2>
+          <small class="text-brown-muted">Search books and view live availability</small>
+        </div>
+        <div class="d-flex gap-2">
+          <input type="text" id="bookSearchInput" class="form-control book-input" placeholder="Search title or author..." onkeyup="renderBooks()">
+          <select id="bookStatusFilter" class="form-select book-input" onchange="renderBooks()">
+            <option value="all">All Books</option>
+            <option value="Available">Available</option>
+            <option value="Issued">Issued</option>
+          </select>
+        </div>
+      </div>
+      <div class="row g-3" id="booksGrid"></div>
+    </section>
+
+    <!-- ==================== 4. SERVICES PAGE ==================== -->
+    <section id="page-services" class="home-page">
+      <h2 class="fw-bold text-book text-center mb-4">Our Services</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card custom-card h-100 p-4 text-center">
+            <i class="bi bi-search display-5 text-amber mb-3"></i>
+            <h5 class="fw-bold text-book">Book Search</h5>
+            <p class="text-brown-muted small mb-0">Find books easily by title, author, or category with instant status.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card custom-card h-100 p-4 text-center">
+            <i class="bi bi-arrow-left-right display-5 text-amber mb-3"></i>
+            <h5 class="fw-bold text-book">Issue & Return</h5>
+            <p class="text-brown-muted small mb-0">Simple borrowing for students and organized tracking for library staff.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card custom-card h-100 p-4 text-center">
+            <i class="bi bi-cloud-arrow-up display-5 text-amber mb-3"></i>
+            <h5 class="fw-bold text-book">Cloud & Local Sync</h5>
+            <p class="text-brown-muted small mb-0">Works offline on local computers and stays synced with the cloud.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== 5. CONTACT PAGE ==================== -->
+    <section id="page-contact" class="home-page">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <div class="card custom-card p-4 h-100 bg-book-panel" style="color: #fff3dc;">
+            <h3 class="fw-bold mb-3" style="color: hwb(24 14% 17%);">Contact Us</h3>
+            <p class="small mb-4" style="color: hsla(27, 88%, 47%, 0.984);">Have questions about books, login, or membership? Reach out to us.</p>
+            <p class="mb-3" style="color: hsla(27, 88%, 47%, 0.984);">
+              <i class="bi bi-geo-alt-fill me-2" style="color:green;"></i>
+              <span>Smart Cloud Local Library, Tamil Nadu</span>
+            </p>
+            <p class="mb-3" style="color: hsla(27, 88%, 47%, 0.984);">
+              <i class="bi bi-envelope-fill me-2" style="color: gray;;"></i>
+              <span>contact@smartcloudlibrary.org</span>
+            </p>
+            <p class="mb-0" style="color: hsla(27, 88%, 47%, 0.984);">
+              <i class="bi bi-telephone-fill me-2" style="color: blue;"></i>
+              <span>+91 98765 43210</span>
+            </p>
+          </div>
+        </div>
+        <div class="col-md-7">
+          <div class="card custom-card p-4">
+            <h4 class="fw-bold text-book mb-3">Send a Message</h4>
+            <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent.'); this.reset();">
+              <div class="mb-3">
+                <label class="form-label fw-semibold text-book">Your Name</label>
+                <input type="text" class="form-control book-input" required placeholder="Enter your name">
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold text-book">Phone Number</label>
+                <input type="tel" class="form-control book-input" required placeholder="Enter phone number">
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold text-book">Message</label>
+                <textarea class="form-control book-input" rows="3" required placeholder="Write your message..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-book">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+        
+                
+    
+                
+
+  </main>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Home Page JavaScript -->
+  <script>
+    const books = [
+      { id: 101, title: "Data Structures & Algorithms", author: "Narasimha Karumanchi", category: "Computer Science", status: "Available" },
+      { id: 102, title: "Operating System Concepts", author: "Abraham Silberschatz", category: "Computer Science", status: "Issued" },
+      { id: 103, title: "Clean Code", author: "Robert C. Martin", category: "Software", status: "Available" },
+      { id: 104, title: "Java: The Complete Reference", author: "Herbert Schildt", category: "Programming", status: "Available" },
+      { id: 105, title: "Database System Concepts", author: "Henry F. Korth", category: "Database", status: "Available" },
+      { id: 106, title: "Wings of Fire", author: "Dr. A.P.J. Abdul Kalam", category: "Biography", status: "Available" }
+    ];
+
+    const girlSVG = `
+      <svg width="135" height="135" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="70" cy="70" r="65" fill="#f7ead7"/>
+        <path d="M40 65 C38 30, 102 30, 100 65 L104 105 L36 105 Z" fill="#2c1d12"/>
+        <circle cx="96" cy="52" r="5" fill="#fffdf9"/>
+        <circle cx="101" cy="58" r="5" fill="#fffdf9"/>
+        <path d="M35 130 C35 102, 105 102, 105 130 Z" fill="#5c3a21"/>
+        <path d="M48 104 L92 130 L72 130 L42 108 Z" fill="#c97a38"/>
+        <circle cx="70" cy="64" r="24" fill="#f3c69f"/>
+        <circle cx="70" cy="56" r="2.2" fill="#a8201a"/>
+        <circle cx="61" cy="63" r="2.8" fill="#1f140d"/>
+        <circle cx="79" cy="63" r="2.8" fill="#1f140d"/>
+        <ellipse class="talking-mouth" cx="70" cy="75" rx="5" ry="3" fill="#9e2a2b"/>
+      </svg>`;
+
+    const boySVG = `
+      <svg width="135" height="135" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="70" cy="70" r="65" fill="#efe4d2"/>
+        <path d="M35 130 C35 102, 105 102, 105 130 Z" fill="#c97a38"/>
+        <path d="M46 104 L62 130 L52 130 L38 108 Z" fill="#5c3a21"/>
+        <path d="M45 58 C45 32, 95 32, 95 58 C90 45, 50 45, 45 58 Z" fill="#2c1d12"/>
+        <circle cx="70" cy="64" r="24" fill="#e5b389"/>
+        <rect x="69" y="52" width="2" height="6" rx="1" fill="#a8201a"/>
+        <circle cx="61" cy="63" r="2.8" fill="#1f140d"/>
+        <circle cx="79" cy="63" r="2.8" fill="#1f140d"/>
+        <ellipse class="talking-mouth" cx="70" cy="75" rx="5" ry="3" fill="#9e2a2b"/>
+      </svg>`;
+
+    function setCharacter(type) {
+      const box = document.getElementById("characterSvgBox");
+      const msg = document.getElementById("guideMessage");
+      const btnGirl = document.getElementById("btnGirl");
+      const btnBoy = document.getElementById("btnBoy");
+
+      if (type === "girl") {
+        btnGirl.className = "btn btn-sm btn-book";
+        btnBoy.className = "btn btn-sm btn-outline-book";
+        box.innerHTML = girlSVG;
+        msg.textContent = "Vanakkam! Welcome to Smart Cloud Local Digital Library. Click 'Books' to see available books!";
+      } else {
+        btnBoy.className = "btn btn-sm btn-book";
+        btnGirl.className = "btn btn-sm btn-outline-book";
+        box.innerHTML = boySVG;
+        msg.textContent = "Hello! Use the top buttons to explore About, Books, Services, Contact, or Login / Register.";
+      }
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll(".home-page").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("page-" + pageId).classList.add("active");
+
+      document.querySelectorAll(".home-nav-btn").forEach(btn => btn.classList.remove("active"));
+      const activeBtn = document.getElementById("nav-" + pageId);
+      if (activeBtn) activeBtn.classList.add("active");
+
+      if (pageId === "books") renderBooks();
+    }
+
+    function renderBooks() {
+      const query = document.getElementById("bookSearchInput").value.toLowerCase();
+      const filter = document.getElementById("bookStatusFilter").value;
+      const grid = document.getElementById("booksGrid");
+
+      const filtered = books.filter(b => {
+        const matchText = b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query);
+        const matchStatus = filter === "all" || b.status === filter;
+        return matchText && matchStatus;
+      });
+
+      grid.innerHTML = filtered.map(b => `
+        <div class="col-md-4">
+          <div class="card custom-card h-100 p-3">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge role-badge">${b.category}</span>
+              <span class="badge ${b.status === 'Available' ? 'bg-success' : 'bg-warning text-dark'}">${b.status}</span>
+            </div>
+            <h5 class="fw-bold text-book mb-1">${b.title}</h5>
+            <p class="text-brown-muted small mb-0">By ${b.author}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    setCharacter("girl");
+    document.getElementById("totalBooksCount").textContent = books.length;
+    document.getElementById("availBooksCount").textContent = books.filter(b => b.status === "Available").length;
+  </script>
+</body>
+</html>

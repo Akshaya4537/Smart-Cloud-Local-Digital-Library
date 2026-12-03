@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Dashboard - Smart Cloud Local Digital Library</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-watermark"></div>
+
+  <nav class="navbar navbar-expand-lg sticky-top custom-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="14" fill="#3d2514"/>
+          <rect x="20" y="9" width="24" height="36" rx="4" fill="#fffaf2" stroke="#e6b87d" stroke-width="2"/>
+          <path d="M24 18C24 16.9 24.9 16 26 16H31.5V35H26C24.9 35 24 34.1 24 33V18Z" fill="#c97a38"/>
+          <path d="M40 18C40 16.9 39.1 16 38 16H32.5V35H38C39.1 35 40 34.1 40 33V18Z" fill="#e6a15c"/>
+          <line x1="32" y1="16" x2="32" y2="35" stroke="#5c3a21" stroke-width="1.5"/>
+          <path d="M15 47C18 42 23 41 28 42L44 41C47 41 49 43 49 45C49 47 47 48 44 48L33 49L24 56H14L15 47Z" fill="#f1c29b"/>
+        </svg>
+        <div>
+          <span class="fw-bold text-white d-block lh-1">Smart Cloud Local</span>
+          <small class="text-amber-light fw-semibold" style="font-size: 0.72rem;">Staff Portal</small>
+        </div>
+      </a>
+
+      <div class="d-flex gap-2">
+        <a href="index.html" class="btn btn-cream-outline fw-semibold px-3">
+          <i class="bi bi-house-door me-1"></i> Home
+        </a>
+        <a href="login.html" class="btn btn-amber fw-semibold px-3">
+          <i class="bi bi-box-arrow-right me-1"></i> Logout
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+      <div>
+        <h2 class="fw-bold text-book mb-0">Staff Workspace</h2>
+        <small class="text-brown-muted">Click a box below to open Issue, Fine Calculator, Collection/Update, or Search</small>
+      </div>
+      <span class="badge role-badge"><i class="bi bi-person-workspace me-1"></i> Library Staff</span>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3">
+        <div class="card custom-card p-3 h-100 text-center staff-box active-box" id="box-issue" onclick="openStaffView('issue')" style="cursor:pointer;">
+          <i class="bi bi-journal-arrow-up display-6 text-amber mb-2"></i>
+          <h6 class="fw-bold text-book mb-1">Issue Book</h6>
+          <small class="text-brown-muted">Issue books to members</small>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="card custom-card p-3 h-100 text-center staff-box" id="box-find" onclick="openStaffView('find')" style="cursor:pointer;">
+          <i class="bi bi-calculator display-6 text-amber mb-2"></i>
+          <h6 class="fw-bold text-book mb-1">Find & Fine Calc</h6>
+          <small class="text-brown-muted">Fine calculator & lookup</small>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="card custom-card p-3 h-100 text-center staff-box" id="box-collection" onclick="openStaffView('collection')" style="cursor:pointer;">
+          <i class="bi bi-arrow-repeat display-6 text-amber mb-2"></i>
+          <h6 class="fw-bold text-book mb-1">Collection / Update</h6>
+          <small class="text-brown-muted">Return & update status</small>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="card custom-card p-3 h-100 text-center staff-box" id="box-search" onclick="openStaffView('search')" style="cursor:pointer;">
+          <i class="bi bi-search display-6 text-amber mb-2"></i>
+          <h6 class="fw-bold text-book mb-1">Search</h6>
+          <small class="text-brown-muted">Search books & records</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 1: ISSUE BOOK -->
+    <section id="view-issue" class="home-page active">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="card custom-card p-4">
+            <h5 class="fw-bold text-book mb-3">
+              <i class="bi bi-journal-check text-amber me-2"></i>Issue Book Form
+            </h5>
+            <form id="issueBookForm" onsubmit="handleIssueBook(event)">
+              <div class="mb-3">
+                <label class="form-label fw-semibold text-book">Select Book</label>
+                <select id="issueBookSelect" class="form-select book-input" required></select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold text-book">Member Name (Student / Staff)</label>
+                <input type="text" id="issueMemberName" class="form-control book-input" placeholder="e.g. Karthik R." required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold text-book">Member ID</label>
+                <input type="text" id="issueMemberId" class="form-control book-input" placeholder="e.g. STU01" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold text-book">Issue Date</label>
+                <input type="date" id="issueDateInput" class="form-control book-input" required>
+              </div>
+              <button type="submit" class="btn btn-book w-100 py-2 fw-semibold">
+                <i class="bi bi-check2-circle me-1"></i> Confirm Issue
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="card custom-card p-4">
+            <h5 class="fw-bold text-book mb-3">Currently Borrowed / Issued Books</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="bg-cream-soft text-book">
+                  <tr>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Issue Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="issuedListBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FIND & FINE CALCULATOR -->
+    <section id="view-find" class="home-page">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card custom-card p-4">
+            <h5 class="fw-bold text-book mb-3">
+              <i class="bi bi-calculator-fill text-amber me-2"></i>Library Fine Calculator
+            </h5>
+
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <label class="form-label fw-semibold text-book">Overdue Days</label>
+                <input type="number" id="overdueDays" class="form-control book-input" min="0" value="5" oninput="calculateFine()">
+              </div>
+              <div class="col-6">
+                <label class="form-label fw-semibold text-book">Fine Per Day (₹)</label>
+                <input type="number" id="finePerDay" class="form-control book-input" min="0" step="0.5" value="2" oninput="calculateFine()">
+              </div>
+            </div>
+
+            <div class="p-3 rounded-3 bg-cream-soft mb-3 d-flex justify-content-between align-items-center">
+              <span class="fw-semibold text-book">Calculated Fine Amount:</span>
+              <h4 class="fw-bold text-amber mb-0" id="fineResult">₹10.00</h4>
+            </div>
+
+            <div class="row g-2">
+              <div class="col-3"><button type="button" class="btn btn-outline-book w-100" onclick="quickDays(1)">+1 Day</button></div>
+              <div class="col-3"><button type="button" class="btn btn-outline-book w-100" onclick="quickDays(3)">+3 Days</button></div>
+              <div class="col-3"><button type="button" class="btn btn-outline-book w-100" onclick="quickDays(7)">+7 Days</button></div>
+              <div class="col-3"><button type="button" class="btn btn-amber w-100" onclick="resetFine()">Reset</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card custom-card p-4">
+            <h5 class="fw-bold text-book mb-3">
+              <i class="bi bi-folder-check text-amber me-2"></i>Find Borrowed Record
+            </h5>
+            <input type="text" id="findRecordInput" class="form-control book-input mb-3" placeholder="Enter member name, ID, or book title..." onkeyup="renderFindRecords()">
+            <div id="findRecordsList" class="d-flex flex-column gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: COLLECTION & UPDATE -->
+    <section id="view-collection" class="home-page">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="card custom-card p-4">
+            <h5 class="fw-bold text-book mb-3">
+              <i class="bi bi-box-arrow-in-down text-amber me-2"></i>Book Collection (Return & Fine Collect)
+            </h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="bg-cream-soft text-book">
+                  <tr>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Status</th>
+                    <th class="text-end">Collect</th>
+                  </tr>
+                </thead>
+                <tbody id="collectionTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card custom-card p-4">
+            <h5 class="fw-bold text-book mb-3">
+              <i class="bi bi-pencil-square text-amber me-2"></i>Update Book Status
+            </h5>
+            <form onsubmit="handleUpdateBookStatus(event)">
+              <div class="mb-3">
+                <label class="form-label fw-semibold text-book">Book ID</label>
+                <select id="updateBookIdSelect" class="form-select book-input"></select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold text-book">New Status</label>
+                <select id="updateBookStatusSelect" class="form-select book-input">
+                  <option value="Available">Available</option>
+                  <option value="Borrowed">Borrowed</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-book w-100 py-2 fw-semibold">Update Status</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SEARCH -->
+    <section id="view-search" class="home-page">
+      <div class="card custom-card p-4">
+        <h5 class="fw-bold text-book mb-3">
+          <i class="bi bi-search text-amber me-2"></i>Search Library Catalog
+        </h5>
+        <div class="row g-2 mb-3">
+          <div class="col-md-8">
+            <input type="text" id="staffSearchInput" class="form-control book-input" placeholder="Search by book title, author, or ID..." onkeyup="renderStaffSearch()">
+          </div>
+          <div class="col-md-4">
+            <select id="staffSearchStatus" class="form-select book-input" onchange="renderStaffSearch()">
+              <option value="all">All Status</option>
+              <option value="Available">Available</option>
+              <option value="Borrowed">Borrowed</option>
+            </select>
+          </div>
+        </div>
+        <div class="row g-3" id="staffSearchResults"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const API_BASE = "http://localhost:8080";
+    let staffBooks = [];
+    let borrowMeta = JSON.parse(localStorage.getItem("staffBorrowMeta") || "{}");
+
+    function isBorrowedStatus(status) {
+      return status === "Borrowed" || status === "Issued";
+    }
+
+    function saveBorrowMeta() {
+      localStorage.setItem("staffBorrowMeta", JSON.stringify(borrowMeta));
+    }
+
+    async function fetchBooksFromServer() {
+      try {
+        const res = await fetch(`${API_BASE}/api/books`);
+        if (!res.ok) throw new Error("Failed to load books");
+        const dbBooks = await res.json();
+
+        staffBooks = dbBooks.map(b => {
+          const meta = borrowMeta[b.id] || {};
+          const borrowed = isBorrowedStatus(b.status);
+          return {
+            id: b.id,
+            title: b.title,
+            author: b.author,
+            status: b.status,
+            borrower: borrowed ? (meta.borrower || "Member") : "-",
+            issueDate: borrowed ? (meta.issueDate || "-") : "-"
+          };
+        });
+
+        refreshAllStaffViews();
+      } catch (err) {
+        console.error(err);
+        alert("Server connect aagala! LibraryServer run aaguthanu check pannunga.");
+      }
+    }
+
+    function openStaffView(viewName) {
+      ["issue", "find", "collection", "search"].forEach(v => {
+        document.getElementById("view-" + v).classList.toggle("active", v === viewName);
+        const box = document.getElementById("box-" + v);
+        if (v === viewName) {
+          box.style.borderColor = "#c97a38";
+          box.style.backgroundColor = "#fdf6eb";
+        } else {
+          box.style.borderColor = "#eadbc5";
+          box.style.backgroundColor = "#fffdf9";
+        }
+      });
+
+      refreshAllStaffViews();
+    }
+
+    function refreshAllStaffViews() {
+      populateDropdowns();
+      renderIssuedList();
+      renderFindRecords();
+      renderCollectionTable();
+      renderStaffSearch();
+      calculateFine();
+    }
+
+    function populateDropdowns() {
+      const availSelect = document.getElementById("issueBookSelect");
+      const availableBooks = staffBooks.filter(b => b.status === "Available");
+      availSelect.innerHTML = availableBooks.length
+        ? availableBooks.map(b => `<option value="${b.id}">${b.id} - ${b.title}</option>`).join("")
+        : `<option value="">No available books</option>`;
+
+      const updateSelect = document.getElementById("updateBookIdSelect");
+      updateSelect.innerHTML = staffBooks.map(b => `<option value="${b.id}">${b.id} - ${b.title} (${b.status})</option>`).join("");
+    }
+
+    async function handleIssueBook(e) {
+      e.preventDefault();
+      const bookId = document.getElementById("issueBookSelect").value;
+      const name = document.getElementById("issueMemberName").value.trim();
+      const memId = document.getElementById("issueMemberId").value.trim();
+      const date = document.getElementById("issueDateInput").value;
+
+      if (!bookId) {
+        alert("Please select an available book.");
+        return;
+      }
+
+      const res = await fetch(`${API_BASE}/api/borrow`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: bookId })
+      });
+      const data = await res.json();
+
+      if (res.ok && data.status === "success") {
+        borrowMeta[bookId] = { borrower: `${name} (${memId})`, issueDate: date };
+        saveBorrowMeta();
+        document.getElementById("issueBookForm").reset();
+        await fetchBooksFromServer();
+        alert(`Issued book '${bookId}' to ${name} and saved to SQLite!`);
+      } else {
+        alert(data.message || "Borrow failed!");
+      }
+    }
+
+    function renderIssuedList() {
+      const issued = staffBooks.filter(b => isBorrowedStatus(b.status));
+      const tbody = document.getElementById("issuedListBody");
+      tbody.innerHTML = issued.length
+        ? issued.map(b => `
+            <tr>
+              <td class="fw-semibold">${b.title} <span class="small text-brown-muted">(${b.id})</span></td>
+              <td>${b.borrower}</td>
+              <td>${b.issueDate}</td>
+              <td><span class="badge bg-warning text-dark">${b.status}</span></td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="4" class="text-center text-brown-muted py-3">No books currently borrowed</td></tr>`;
+    }
+
+    function calculateFine() {
+      const days = Math.max(0, parseFloat(document.getElementById("overdueDays").value) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById("finePerDay").value) || 0);
+      const total = (days * rate).toFixed(2);
+      document.getElementById("fineResult").textContent = "₹" + total;
+    }
+
+    function quickDays(add) {
+      const input = document.getElementById("overdueDays");
+      input.value = (parseInt(input.value, 10) || 0) + add;
+      calculateFine();
+    }
+
+    function resetFine() {
+      document.getElementById("overdueDays").value = 0;
+      calculateFine();
+    }
+
+    function renderFindRecords() {
+      const q = document.getElementById("findRecordInput").value.toLowerCase();
+      const container = document.getElementById("findRecordsList");
+      const matches = staffBooks.filter(b =>
+        b.title.toLowerCase().includes(q) ||
+        b.borrower.toLowerCase().includes(q) ||
+        b.id.toLowerCase().includes(q)
+      );
+
+      container.innerHTML = matches.map(b => `
+        <div class="p-3 rounded-3 border bg-cream-soft d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-bold text-book">${b.title} <span class="small text-brown-muted">(${b.id})</span></div>
+            <small class="text-brown-muted">Borrower: ${b.borrower} | Date: ${b.issueDate}</small>
+          </div>
+          <span class="badge ${b.status === 'Available' ? 'bg-success' : 'bg-warning text-dark'}">${b.status}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderCollectionTable() {
+      const tbody = document.getElementById("collectionTableBody");
+      tbody.innerHTML = staffBooks.map(b => `
+        <tr>
+          <td class="fw-semibold">${b.title} <span class="small text-brown-muted">(${b.id})</span></td>
+          <td>${b.borrower}</td>
+          <td><span class="badge ${b.status === 'Available' ? 'bg-success' : 'bg-warning text-dark'}">${b.status}</span></td>
+          <td class="text-end">
+            ${isBorrowedStatus(b.status)
+              ? `<button type="button" class="btn btn-sm btn-book" onclick="collectBook('${b.id}')">Collect Return</button>`
+              : `<span class="text-brown-muted small">-</span>`
+            }
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function collectBook(bookId) {
+      const res = await fetch(`${API_BASE}/api/return`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: bookId })
+      });
+      const data = await res.json();
+
+      if (res.ok && data.status === "success") {
+        delete borrowMeta[bookId];
+        saveBorrowMeta();
+        await fetchBooksFromServer();
+        alert(`Collected return for '${bookId}' and updated SQLite!`);
+      } else {
+        alert(data.message || "Return failed!");
+      }
+    }
+
+    async function handleUpdateBookStatus(e) {
+      e.preventDefault();
+      const id = document.getElementById("updateBookIdSelect").value;
+      const newStatus = document.getElementById("updateBookStatusSelect").value;
+      const endpoint = newStatus === "Available" ? "/api/return" : "/api/borrow";
+
+      const res = await fetch(`${API_BASE}${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id })
+      });
+      const data = await res.json();
+
+      if (res.ok && data.status === "success") {
+        if (newStatus === "Available") {
+          delete borrowMeta[id];
+          saveBorrowMeta();
+        }
+        await fetchBooksFromServer();
+        alert(`Updated '${id}' status to ${newStatus} in SQLite!`);
+      } 
+      else {
+        alert(data.message || "Status update failed!");
+      }
+    }
+
+    function renderStaffSearch() {
+      const q = document.getElementById("staffSearchInput").value.toLowerCase();
+      const st = document.getElementById("staffSearchStatus").value;
+      const grid = document.getElementById("staffSearchResults");
+
+      const list = staffBooks.filter(b => {
+        const match = b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.id.toLowerCase().includes(q);
+        const statusMatch = st === "all" || b.status === st || (st === "Borrowed" && b.status === "Issued");
+        return match && statusMatch;
+      });
+
+      grid.innerHTML = list.length
+        ? list.map(b => `
+            <div class="col-md-6">
+              <div class="p-3 rounded-3 border bg-cream-soft h-100">
+                <div class="d-flex justify-content-between align-items-start mb-1">
+                  <h6 class="fw-bold text-book mb-0">${b.title}</h6>
+                  <span class="badge ${b.status === 'Available' ? 'bg-success' : 'bg-warning text-dark'}">${b.status}</span>
+                </div>
+                <small class="text-brown-muted d-block">ID: ${b.id} | Author: ${b.author}</small>
+                <small class="text-brown-muted">Borrower: ${b.borrower}</small>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="col-12 text-center text-brown-muted py-3">No matching books found</div>`;
+    }
+
+    fetchBooksFromServer();
+  </script>
+</body>
+</html>
